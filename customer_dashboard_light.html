@@ -1,0 +1,309 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.db{background:#f0f4ff;padding:16px;font-family:system-ui,sans-serif;font-size:13px;color:#1e2a45}
+.topbar{background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border:1px solid #dde3f0}
+.logo{font-size:15px;font-weight:700;color:#3b5bdb}
+.logo span{color:#868e96;font-weight:400}
+.frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.flabel{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#868e96}
+.fbtn{background:#f0f4ff;border:1px solid #c5d0e6;color:#495057;padding:4px 11px;border-radius:20px;cursor:pointer;font-size:11px;font-weight:500;transition:all .15s}
+.fbtn:hover{background:#dde6ff;border-color:#748ffc}
+.fbtn.act{background:#3b5bdb;border-color:#3b5bdb;color:#fff}
+.krow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kcard{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid #dde3f0;border-top:3px solid var(--ac,#3b5bdb);cursor:pointer;transition:all .15s}
+.kcard:hover{box-shadow:0 4px 12px rgba(59,91,219,.1)}
+.kcard.sel{background:#eef2ff;border-color:#748ffc}
+.klbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#868e96;margin-bottom:6px}
+.kval{font-size:22px;font-weight:700;color:#1e2a45;line-height:1}
+.ksub{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11px}
+.tag-up{background:#d3f9d8;color:#2b8a3e;padding:2px 7px;border-radius:4px;font-weight:600}
+.tag-dn{background:#ffe3e3;color:#c92a2a;padding:2px 7px;border-radius:4px;font-weight:600}
+.tag-nu{background:#f1f3f5;color:#495057;padding:2px 7px;border-radius:4px;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.row3{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-bottom:10px}
+.row4{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.panel{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid #dde3f0}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ptitle{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#495057}
+.pbadge{font-size:10px;background:#eef2ff;color:#3b5bdb;padding:2px 9px;border-radius:10px;font-weight:600}
+.tscroll{max-height:220px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+th{color:#868e96;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding:6px 8px;border-bottom:2px solid #eef2ff;text-align:left;background:#fff;cursor:pointer}
+th:hover{color:#3b5bdb}
+td{padding:6px 8px;border-bottom:1px solid #f1f3f5;color:#495057;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:hover td{background:#f8f9ff}
+tr.hlt td{background:#eef2ff}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600}
+.b-premium{background:#f3d9fa;color:#7950f2}
+.b-enterprise{background:#dbe4ff;color:#3b5bdb}
+.b-basic{background:#f1f3f5;color:#495057}
+.b-standard{background:#c3fae8;color:#0ca678}
+.b-active{background:#d3f9d8;color:#2b8a3e}
+.b-inactive{background:#f1f3f5;color:#868e96}
+.b-churned{background:#ffe3e3;color:#c92a2a}
+.b-prospect{background:#fff3bf;color:#b08800}
+.olist{max-height:190px;overflow-y:auto}
+.oitem{display:flex;align-items:flex-start;gap:8px;padding:7px 8px;border-radius:8px;margin-bottom:4px;background:#fff8f8;border:1px solid #ffc9c9;cursor:pointer;transition:all .15s}
+.oitem:hover,.oitem.sel{background:#ffe3e3;border-color:#fa5252}
+.odot{width:8px;height:8px;border-radius:50%;background:#fa5252;flex-shrink:0;margin-top:3px}
+.oname{font-size:12px;font-weight:600;color:#1e2a45}
+.ometa{font-size:11px;color:#868e96;margin-top:1px}
+.oflag{font-size:10px;color:#fa5252;font-weight:600;margin-left:auto;white-space:nowrap}
+.legrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11px;color:#868e96}
+.legsq{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:4px}
+</style>
+
+<div class="db" id="app">
+  <div class="topbar">
+    <div>
+      <div class="logo">Customer<span>360</span> Dashboard</div>
+      <div style="font-size:11px;color:#868e96;margin-top:2px">100 customers · Jan 2021 – Dec 2025</div>
+    </div>
+    <div class="frow">
+      <span class="flabel">Segment:</span>
+      <button class="fbtn act" data-f="seg" data-v="All">All</button>
+      <button class="fbtn" data-f="seg" data-v="Premium">Premium</button>
+      <button class="fbtn" data-f="seg" data-v="Enterprise">Enterprise</button>
+      <button class="fbtn" data-f="seg" data-v="Basic">Basic</button>
+      <button class="fbtn" data-f="seg" data-v="Standard">Standard</button>
+    </div>
+    <div class="frow">
+      <span class="flabel">Status:</span>
+      <button class="fbtn act" data-f="sts" data-v="All">All</button>
+      <button class="fbtn" data-f="sts" data-v="Active">Active</button>
+      <button class="fbtn" data-f="sts" data-v="Churned">Churned</button>
+      <button class="fbtn" data-f="sts" data-v="Inactive">Inactive</button>
+      <button class="fbtn" data-f="sts" data-v="Prospect">Prospect</button>
+    </div>
+  </div>
+
+  <div class="krow" id="kpis"></div>
+
+  <div class="row2">
+    <div class="panel">
+      <div class="ph"><span class="ptitle">Spend vs Orders — Scatter</span><span class="pbadge" id="sc-badge">100 pts</span></div>
+      <div id="sc-leg" class="legrow" style="margin-bottom:8px;margin-top:0"></div>
+      <div style="position:relative;height:230px"><canvas id="cScatter" role="img" aria-label="Scatter plot of total spend versus number of orders coloured by customer segment">Scatter: spend vs orders by segment.</canvas></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="ptitle">Revenue by Segment</span><span class="pbadge" id="bar-badge">INR</span></div>
+      <div style="position:relative;height:255px"><canvas id="cBar" role="img" aria-label="Bar chart of total revenue grouped by customer segment">Revenue by segment.</canvas></div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="panel">
+      <div class="ph"><span class="ptitle">Monthly Acquisition Trend</span><span class="pbadge" id="line-badge">—</span></div>
+      <div style="position:relative;height:180px"><canvas id="cLine" role="img" aria-label="Line chart showing monthly customer acquisition counts from 2021 to 2025">Monthly acquisitions line chart.</canvas></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="ptitle">Outlier Detection</span><span class="pbadge" id="o-badge">—</span></div>
+      <div class="olist" id="olist"></div>
+    </div>
+  </div>
+
+  <div class="row4">
+    <div class="panel">
+      <div class="ph"><span class="ptitle">Customer Table</span><span class="pbadge" id="tbl-badge">—</span></div>
+      <div class="tscroll">
+        <table><thead><tr>
+          <th style="width:70px" data-c="Customer ID">ID</th>
+          <th style="width:110px" data-c="name">Name</th>
+          <th style="width:80px" data-c="Customer Segment">Segment</th>
+          <th style="width:72px" data-c="Status">Status</th>
+          <th style="width:90px;text-align:right" data-c="Total Spend (INR)">Spend</th>
+          <th style="width:55px;text-align:right" data-c="Number of Orders">Orders</th>
+          <th style="width:40px;text-align:center" data-c="Satisfaction Score">Sat</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody></table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="ptitle">Acquisition Channels</span><span class="pbadge">Distribution</span></div>
+      <div style="position:relative;height:170px"><canvas id="cDonut" role="img" aria-label="Doughnut chart showing customer distribution by acquisition channel">Channel distribution.</canvas></div>
+      <div id="donut-leg" style="margin-top:10px;font-size:11px;color:#495057"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DATA=[{id:"CUST0001",fn:"Amit",ln:"Patel",spend:110602.45,orders:70,sat:1.3,seg:"Basic",sts:"Inactive",lp:3811,age:23,city:"Mumbai",ch:"Direct Sales"},{id:"CUST0002",fn:"Pooja",ln:"Malhotra",spend:88595.22,orders:1,sat:4.0,seg:"Standard",sts:"Prospect",lp:3527,age:43,city:"Mumbai",ch:"Retail Store"},{id:"CUST0003",fn:"Vijay",ln:"Mehta",spend:127200.41,orders:78,sat:2.1,seg:"Premium",sts:"Prospect",lp:1291,age:56,city:"Hyderabad",ch:"Online"},{id:"CUST0004",fn:"Riya",ln:"Yadav",spend:7350.75,orders:30,sat:4.1,seg:"Basic",sts:"Inactive",lp:7428,age:28,city:"Faridabad",ch:"Partner"},{id:"CUST0005",fn:"Amit",ln:"Shah",spend:40413.18,orders:10,sat:3.4,seg:"Basic",sts:"Churned",lp:6216,age:37,city:"Kolkata",ch:"Referral"},{id:"CUST0006",fn:"Diya",ln:"Rao",spend:120854.35,orders:52,sat:2.1,seg:"Basic",sts:"Active",lp:8179,age:42,city:"Ahmedabad",ch:"Online"},{id:"CUST0007",fn:"Ishaan",ln:"Reddy",spend:81077.10,orders:75,sat:2.7,seg:"Basic",sts:"Inactive",lp:8348,age:45,city:"Chennai",ch:"Partner"},{id:"CUST0008",fn:"Nisha",ln:"Singh",spend:118915.86,orders:55,sat:3.4,seg:"Premium",sts:"Inactive",lp:4119,age:60,city:"Delhi",ch:"Referral"},{id:"CUST0009",fn:"Riya",ln:"Sharma",spend:65497.40,orders:59,sat:1.0,seg:"Basic",sts:"Churned",lp:4889,age:33,city:"Hyderabad",ch:"Direct Sales"},{id:"CUST0010",fn:"Manish",ln:"Tiwari",spend:81137.17,orders:68,sat:4.7,seg:"Standard",sts:"Inactive",lp:5947,age:53,city:"Faridabad",ch:"Partner"},{id:"CUST0011",fn:"Sanjay",ln:"Yadav",spend:142068.94,orders:11,sat:3.9,seg:"Premium",sts:"Inactive",lp:7787,age:30,city:"Ahmedabad",ch:"Online"},{id:"CUST0012",fn:"Riya",ln:"Kumar",spend:30572.08,orders:40,sat:2.6,seg:"Enterprise",sts:"Inactive",lp:4061,age:55,city:"Jaipur",ch:"Referral"},{id:"CUST0013",fn:"Ananya",ln:"Singh",spend:1575.03,orders:8,sat:1.9,seg:"Premium",sts:"Inactive",lp:4562,age:26,city:"Chandigarh",ch:"Direct Sales"},{id:"CUST0014",fn:"Neha",ln:"Chauhan",spend:121220.80,orders:25,sat:1.4,seg:"Standard",sts:"Prospect",lp:887,age:49,city:"Pune",ch:"Retail Store"},{id:"CUST0015",fn:"Neha",ln:"Patel",spend:37674.12,orders:25,sat:3.1,seg:"Enterprise",sts:"Churned",lp:4092,age:33,city:"Delhi",ch:"Partner"},{id:"CUST0016",fn:"Rekha",ln:"Singh",spend:125486.12,orders:12,sat:4.7,seg:"Premium",sts:"Active",lp:3502,age:48,city:"Bhopal",ch:"Referral"},{id:"CUST0017",fn:"Rekha",ln:"Nair",spend:40147.86,orders:59,sat:2.1,seg:"Standard",sts:"Prospect",lp:3566,age:31,city:"Delhi",ch:"Online"},{id:"CUST0018",fn:"Vivaan",ln:"Pandey",spend:87834.55,orders:65,sat:4.7,seg:"Premium",sts:"Churned",lp:3044,age:25,city:"Vadodara",ch:"Direct Sales"},{id:"CUST0019",fn:"Aditya",ln:"Malhotra",spend:37309.19,orders:77,sat:1.2,seg:"Standard",sts:"Prospect",lp:8565,age:64,city:"Bangalore",ch:"Retail Store"},{id:"CUST0020",fn:"Kavya",ln:"Agarwal",spend:20066.30,orders:39,sat:2.8,seg:"Basic",sts:"Inactive",lp:1638,age:51,city:"Pune",ch:"Partner"},{id:"CUST0021",fn:"Aditya",ln:"Rao",spend:131950.90,orders:48,sat:2.1,seg:"Basic",sts:"Inactive",lp:8666,age:41,city:"Pune",ch:"Referral"},{id:"CUST0022",fn:"Aarav",ln:"Rao",spend:133512.05,orders:71,sat:1.6,seg:"Premium",sts:"Inactive",lp:3335,age:35,city:"Lucknow",ch:"Online"},{id:"CUST0023",fn:"Neha",ln:"Agarwal",spend:14298.62,orders:55,sat:4.3,seg:"Enterprise",sts:"Churned",lp:4291,age:43,city:"Coimbatore",ch:"Direct Sales"},{id:"CUST0024",fn:"Sai",ln:"Reddy",spend:141785.12,orders:20,sat:3.2,seg:"Enterprise",sts:"Active",lp:2088,age:57,city:"Vadodara",ch:"Retail Store"},{id:"CUST0025",fn:"Vivaan",ln:"Yadav",spend:100206.54,orders:46,sat:4.1,seg:"Premium",sts:"Churned",lp:2900,age:31,city:"Surat",ch:"Partner"},{id:"CUST0026",fn:"Sanjay",ln:"Iyer",spend:120434.15,orders:32,sat:2.1,seg:"Standard",sts:"Churned",lp:3269,age:24,city:"Mumbai",ch:"Referral"},{id:"CUST0027",fn:"Manish",ln:"Reddy",spend:99174.96,orders:52,sat:2.3,seg:"Basic",sts:"Inactive",lp:6548,age:44,city:"Surat",ch:"Online"},{id:"CUST0028",fn:"Neha",ln:"Rao",spend:27195.89,orders:34,sat:1.2,seg:"Premium",sts:"Active",lp:7149,age:44,city:"Chandigarh",ch:"Direct Sales"},{id:"CUST0029",fn:"Rahul",ln:"Tiwari",spend:106463.40,orders:1,sat:3.1,seg:"Enterprise",sts:"Inactive",lp:5409,age:45,city:"Hyderabad",ch:"Retail Store"},{id:"CUST0030",fn:"Rahul",ln:"Mehta",spend:49264.34,orders:38,sat:3.2,seg:"Basic",sts:"Churned",lp:2851,age:64,city:"Hyderabad",ch:"Partner"},{id:"CUST0031",fn:"Rahul",ln:"Pandey",spend:31922.31,orders:75,sat:3.4,seg:"Enterprise",sts:"Active",lp:3501,age:50,city:"Lucknow",ch:"Referral"},{id:"CUST0032",fn:"Pooja",ln:"Chauhan",spend:95124.66,orders:43,sat:1.4,seg:"Premium",sts:"Churned",lp:400,age:36,city:"Kolkata",ch:"Online"},{id:"CUST0033",fn:"Vivaan",ln:"Joshi",spend:94649.92,orders:25,sat:3.9,seg:"Premium",sts:"Prospect",lp:90,age:47,city:"Visakhapatnam",ch:"Direct Sales"},{id:"CUST0034",fn:"Sanjay",ln:"Patel",spend:77934.68,orders:7,sat:3.2,seg:"Standard",sts:"Inactive",lp:8702,age:30,city:"Indore",ch:"Retail Store"},{id:"CUST0035",fn:"Riya",ln:"Malhotra",spend:82406.86,orders:21,sat:4.0,seg:"Enterprise",sts:"Prospect",lp:4543,age:38,city:"Chandigarh",ch:"Partner"},{id:"CUST0036",fn:"Vijay",ln:"Tiwari",spend:107174.96,orders:31,sat:2.1,seg:"Standard",sts:"Churned",lp:3788,age:27,city:"Visakhapatnam",ch:"Referral"},{id:"CUST0037",fn:"Ishaan",ln:"Gupta",spend:81620.37,orders:54,sat:1.2,seg:"Premium",sts:"Prospect",lp:9432,age:59,city:"Pune",ch:"Online"},{id:"CUST0038",fn:"Ishaan",ln:"Chauhan",spend:128090.47,orders:54,sat:3.2,seg:"Basic",sts:"Churned",lp:4471,age:36,city:"Mumbai",ch:"Direct Sales"},{id:"CUST0039",fn:"Reyan",ln:"Chauhan",spend:119822.28,orders:22,sat:4.4,seg:"Enterprise",sts:"Churned",lp:9697,age:56,city:"Mumbai",ch:"Retail Store"},{id:"CUST0040",fn:"Sunita",ln:"Sharma",spend:27668.49,orders:34,sat:2.5,seg:"Enterprise",sts:"Inactive",lp:4558,age:42,city:"Bangalore",ch:"Partner"},{id:"CUST0041",fn:"Vijay",ln:"Iyer",spend:81143.15,orders:45,sat:1.9,seg:"Premium",sts:"Prospect",lp:333,age:23,city:"Jaipur",ch:"Referral"},{id:"CUST0042",fn:"Rahul",ln:"Gupta",spend:84813.45,orders:28,sat:2.9,seg:"Standard",sts:"Prospect",lp:1876,age:32,city:"Ahmedabad",ch:"Online"},{id:"CUST0043",fn:"Vijay",ln:"Kumar",spend:101763.42,orders:49,sat:2.6,seg:"Premium",sts:"Active",lp:3978,age:59,city:"Lucknow",ch:"Direct Sales"},{id:"CUST0044",fn:"Vihaan",ln:"Yadav",spend:64542.51,orders:48,sat:1.3,seg:"Premium",sts:"Active",lp:7102,age:48,city:"Faridabad",ch:"Retail Store"},{id:"CUST0045",fn:"Meera",ln:"Reddy",spend:144838.32,orders:35,sat:3.5,seg:"Enterprise",sts:"Inactive",lp:4397,age:51,city:"Chennai",ch:"Partner"},{id:"CUST0046",fn:"Kavya",ln:"Joshi",spend:85692.52,orders:49,sat:2.3,seg:"Basic",sts:"Prospect",lp:5813,age:33,city:"Bangalore",ch:"Referral"},{id:"CUST0047",fn:"Shweta",ln:"Agarwal",spend:77735.77,orders:25,sat:1.3,seg:"Basic",sts:"Churned",lp:7800,age:57,city:"Chandigarh",ch:"Online"},{id:"CUST0048",fn:"Amit",ln:"Chauhan",spend:60957.97,orders:32,sat:2.2,seg:"Premium",sts:"Active",lp:5632,age:52,city:"Bhopal",ch:"Direct Sales"},{id:"CUST0049",fn:"Reyan",ln:"Rao",spend:38084.85,orders:16,sat:3.9,seg:"Basic",sts:"Prospect",lp:3033,age:56,city:"Chandigarh",ch:"Retail Store"},{id:"CUST0050",fn:"Rohan",ln:"Mishra",spend:44788.85,orders:47,sat:1.7,seg:"Basic",sts:"Churned",lp:893,age:30,city:"Visakhapatnam",ch:"Partner"},{id:"CUST0051",fn:"Riya",ln:"Yadav",spend:86322.60,orders:61,sat:2.9,seg:"Enterprise",sts:"Active",lp:1869,age:25,city:"Chennai",ch:"Referral"},{id:"CUST0052",fn:"Manish",ln:"Singh",spend:103124.43,orders:20,sat:1.6,seg:"Enterprise",sts:"Active",lp:9143,age:27,city:"Nagpur",ch:"Online"},{id:"CUST0053",fn:"Vijay",ln:"Iyer",spend:44954.29,orders:76,sat:5.0,seg:"Standard",sts:"Prospect",lp:1625,age:61,city:"Faridabad",ch:"Direct Sales"},{id:"CUST0054",fn:"Vijay",ln:"Mishra",spend:26485.13,orders:10,sat:1.6,seg:"Basic",sts:"Active",lp:534,age:60,city:"Pune",ch:"Retail Store"},{id:"CUST0055",fn:"Ananya",ln:"Yadav",spend:138624.70,orders:76,sat:3.6,seg:"Enterprise",sts:"Active",lp:2441,age:29,city:"Lucknow",ch:"Partner"},{id:"CUST0056",fn:"Divya",ln:"Agarwal",spend:89459.08,orders:73,sat:4.7,seg:"Premium",sts:"Active",lp:6594,age:51,city:"Chennai",ch:"Referral"},{id:"CUST0057",fn:"Diya",ln:"Tiwari",spend:6459.19,orders:56,sat:3.9,seg:"Enterprise",sts:"Prospect",lp:9424,age:23,city:"Vadodara",ch:"Online"},{id:"CUST0058",fn:"Sunita",ln:"Sharma",spend:97900.67,orders:36,sat:1.7,seg:"Premium",sts:"Inactive",lp:7700,age:62,city:"Jaipur",ch:"Direct Sales"},{id:"CUST0059",fn:"Meera",ln:"Iyer",spend:49805.65,orders:64,sat:2.2,seg:"Basic",sts:"Active",lp:5153,age:24,city:"Chandigarh",ch:"Retail Store"},{id:"CUST0060",fn:"Diya",ln:"Mehta",spend:81617.74,orders:53,sat:1.2,seg:"Enterprise",sts:"Active",lp:7242,age:61,city:"Hyderabad",ch:"Partner"},{id:"CUST0061",fn:"Vijay",ln:"Verma",spend:132186.57,orders:63,sat:1.5,seg:"Basic",sts:"Inactive",lp:224,age:32,city:"Pune",ch:"Referral"},{id:"CUST0062",fn:"Riya",ln:"Iyer",spend:97332.60,orders:20,sat:3.0,seg:"Standard",sts:"Active",lp:7736,age:39,city:"Bangalore",ch:"Online"},{id:"CUST0063",fn:"Ananya",ln:"Reddy",spend:76482.01,orders:18,sat:4.5,seg:"Standard",sts:"Prospect",lp:42,age:43,city:"Vadodara",ch:"Direct Sales"},{id:"CUST0064",fn:"Priya",ln:"Yadav",spend:72909.04,orders:43,sat:3.2,seg:"Enterprise",sts:"Inactive",lp:3912,age:51,city:"Rohtak",ch:"Retail Store"},{id:"CUST0065",fn:"Sunita",ln:"Nair",spend:105931.57,orders:49,sat:2.5,seg:"Enterprise",sts:"Active",lp:9669,age:24,city:"Ahmedabad",ch:"Partner"},{id:"CUST0066",fn:"Kavya",ln:"Patel",spend:22051.23,orders:20,sat:1.3,seg:"Premium",sts:"Prospect",lp:1315,age:61,city:"Bhopal",ch:"Referral"},{id:"CUST0067",fn:"Rekha",ln:"Mehta",spend:130921.26,orders:5,sat:3.5,seg:"Enterprise",sts:"Churned",lp:7110,age:36,city:"Vadodara",ch:"Online"},{id:"CUST0068",fn:"Vihaan",ln:"Patel",spend:48994.01,orders:8,sat:2.2,seg:"Standard",sts:"Churned",lp:6751,age:31,city:"Bhopal",ch:"Direct Sales"},{id:"CUST0069",fn:"Sunita",ln:"Kumar",spend:93146.70,orders:31,sat:3.0,seg:"Standard",sts:"Active",lp:4161,age:36,city:"Kolkata",ch:"Retail Store"},{id:"CUST0070",fn:"Kabir",ln:"Agarwal",spend:24117.36,orders:57,sat:4.8,seg:"Enterprise",sts:"Churned",lp:4097,age:62,city:"Mumbai",ch:"Partner"},{id:"CUST0071",fn:"Kabir",ln:"Yadav",spend:57513.96,orders:46,sat:3.3,seg:"Enterprise",sts:"Prospect",lp:132,age:64,city:"Pune",ch:"Referral"},{id:"CUST0072",fn:"Sunita",ln:"Verma",spend:34902.70,orders:46,sat:1.9,seg:"Enterprise",sts:"Churned",lp:2240,age:38,city:"Faridabad",ch:"Online"},{id:"CUST0073",fn:"Amit",ln:"Patel",spend:55046.75,orders:17,sat:1.4,seg:"Basic",sts:"Prospect",lp:2165,age:48,city:"Delhi",ch:"Direct Sales"},{id:"CUST0074",fn:"Shweta",ln:"Rao",spend:145123.92,orders:38,sat:4.0,seg:"Basic",sts:"Inactive",lp:3696,age:51,city:"Surat",ch:"Retail Store"},{id:"CUST0075",fn:"Rekha",ln:"Nair",spend:2580.84,orders:69,sat:1.5,seg:"Basic",sts:"Active",lp:6086,age:59,city:"Vadodara",ch:"Partner"},{id:"CUST0076",fn:"Vihaan",ln:"Joshi",spend:97324.03,orders:60,sat:4.6,seg:"Premium",sts:"Churned",lp:609,age:29,city:"Visakhapatnam",ch:"Referral"},{id:"CUST0077",fn:"Priya",ln:"Chauhan",spend:20781.78,orders:59,sat:2.5,seg:"Premium",sts:"Inactive",lp:6797,age:59,city:"Hyderabad",ch:"Online"},{id:"CUST0078",fn:"Amit",ln:"Patel",spend:55894.23,orders:57,sat:2.8,seg:"Enterprise",sts:"Churned",lp:8920,age:28,city:"Visakhapatnam",ch:"Direct Sales"},{id:"CUST0079",fn:"Sanjay",ln:"Shah",spend:142377.11,orders:59,sat:1.4,seg:"Enterprise",sts:"Churned",lp:3990,age:23,city:"Delhi",ch:"Retail Store"},{id:"CUST0080",fn:"Arjun",ln:"Pandey",spend:122051.42,orders:30,sat:2.3,seg:"Premium",sts:"Inactive",lp:2129,age:22,city:"Pune",ch:"Partner"},{id:"CUST0081",fn:"Riya",ln:"Agarwal",spend:54057.22,orders:31,sat:3.4,seg:"Premium",sts:"Active",lp:6897,age:38,city:"Kolkata",ch:"Referral"},{id:"CUST0082",fn:"Pooja",ln:"Patel",spend:77229.07,orders:14,sat:2.8,seg:"Enterprise",sts:"Prospect",lp:8543,age:24,city:"Bangalore",ch:"Online"},{id:"CUST0083",fn:"Priya",ln:"Reddy",spend:64227.91,orders:14,sat:3.0,seg:"Premium",sts:"Prospect",lp:2430,age:27,city:"Mumbai",ch:"Direct Sales"},{id:"CUST0084",fn:"Aditya",ln:"Gupta",spend:44587.21,orders:65,sat:3.4,seg:"Basic",sts:"Prospect",lp:3522,age:63,city:"Jaipur",ch:"Retail Store"},{id:"CUST0085",fn:"Reyan",ln:"Reddy",spend:60110.16,orders:13,sat:2.3,seg:"Enterprise",sts:"Churned",lp:7770,age:45,city:"Ahmedabad",ch:"Partner"},{id:"CUST0086",fn:"Aditya",ln:"Singh",spend:110950.00,orders:17,sat:3.2,seg:"Premium",sts:"Prospect",lp:2002,age:57,city:"Bangalore",ch:"Referral"},{id:"CUST0087",fn:"Reyan",ln:"Shah",spend:53071.10,orders:74,sat:3.0,seg:"Premium",sts:"Churned",lp:9113,age:36,city:"Indore",ch:"Online"},{id:"CUST0088",fn:"Meera",ln:"Patel",spend:146194.72,orders:80,sat:3.5,seg:"Standard",sts:"Prospect",lp:4381,age:60,city:"Jaipur",ch:"Direct Sales"},{id:"CUST0089",fn:"Aarav",ln:"Kumar",spend:27620.13,orders:19,sat:3.3,seg:"Basic",sts:"Churned",lp:502,age:31,city:"Jaipur",ch:"Retail Store"},{id:"CUST0090",fn:"Aditya",ln:"Tiwari",spend:24032.69,orders:40,sat:3.9,seg:"Enterprise",sts:"Prospect",lp:2579,age:27,city:"Pune",ch:"Partner"},{id:"CUST0091",fn:"Vijay",ln:"Malhotra",spend:63890.21,orders:78,sat:2.8,seg:"Premium",sts:"Churned",lp:7043,age:54,city:"Delhi",ch:"Referral"},{id:"CUST0092",fn:"Vihaan",ln:"Yadav",spend:59591.88,orders:77,sat:1.2,seg:"Enterprise",sts:"Churned",lp:4186,age:35,city:"Rohtak",ch:"Online"},{id:"CUST0093",fn:"Priya",ln:"Mehta",spend:26766.37,orders:49,sat:3.1,seg:"Premium",sts:"Prospect",lp:1180,age:57,city:"Hyderabad",ch:"Direct Sales"},{id:"CUST0094",fn:"Ishaan",ln:"Verma",spend:86575.99,orders:74,sat:2.6,seg:"Premium",sts:"Prospect",lp:5321,age:29,city:"Indore",ch:"Retail Store"},{id:"CUST0095",fn:"Sai",ln:"Malhotra",spend:16326.54,orders:56,sat:3.4,seg:"Basic",sts:"Active",lp:3630,age:47,city:"Bhopal",ch:"Partner"},{id:"CUST0096",fn:"Kavya",ln:"Kumar",spend:52989.41,orders:19,sat:1.9,seg:"Premium",sts:"Inactive",lp:2504,age:34,city:"Bangalore",ch:"Referral"},{id:"CUST0097",fn:"Vijay",ln:"Singh",spend:102329.46,orders:73,sat:3.6,seg:"Enterprise",sts:"Prospect",lp:7205,age:62,city:"Kolkata",ch:"Online"},{id:"CUST0098",fn:"Aditya",ln:"Chauhan",spend:53115.36,orders:10,sat:2.2,seg:"Basic",sts:"Churned",lp:1257,age:25,city:"Bhopal",ch:"Direct Sales"},{id:"CUST0099",fn:"Amit",ln:"Singh",spend:143157.61,orders:6,sat:2.8,seg:"Enterprise",sts:"Prospect",lp:8214,age:42,city:"Faridabad",ch:"Retail Store"},{id:"CUST0100",fn:"Arjun",ln:"Verma",spend:75930.08,orders:23,sat:1.2,seg:"Premium",sts:"Churned",lp:2600,age:55,city:"Bhopal",ch:"Partner"}];
+
+const MONTHLY=[{m:"Jan 21",c:1},{m:"Feb 21",c:2},{m:"Mar 21",c:3},{m:"Apr 21",c:2},{m:"Jun 21",c:2},{m:"Jul 21",c:3},{m:"Aug 21",c:3},{m:"Sep 21",c:2},{m:"Nov 21",c:1},{m:"Dec 21",c:1},{m:"Jan 22",c:2},{m:"Mar 22",c:3},{m:"Apr 22",c:3},{m:"May 22",c:3},{m:"Jun 22",c:4},{m:"Jul 22",c:1},{m:"Aug 22",c:2},{m:"Sep 22",c:1},{m:"Oct 22",c:2},{m:"Dec 22",c:3},{m:"Feb 23",c:1},{m:"Apr 23",c:2},{m:"Jun 23",c:3},{m:"Jul 23",c:3},{m:"Aug 23",c:2},{m:"Nov 23",c:1},{m:"Jan 24",c:1},{m:"Feb 24",c:1},{m:"Mar 24",c:1},{m:"Apr 24",c:4},{m:"May 24",c:2},{m:"Jun 24",c:2},{m:"Jul 24",c:2},{m:"Aug 24",c:1},{m:"Sep 24",c:2},{m:"Oct 24",c:3},{m:"Nov 24",c:1},{m:"Dec 24",c:1},{m:"Jan 25",c:1},{m:"Feb 25",c:1},{m:"Mar 25",c:3},{m:"May 25",c:4},{m:"Jun 25",c:2},{m:"Jul 25",c:1},{m:"Aug 25",c:2},{m:"Sep 25",c:2},{m:"Oct 25",c:2},{m:"Nov 25",c:2},{m:"Dec 25",c:3}];
+
+const SEGC={Premium:"#7950f2",Enterprise:"#1971c2",Basic:"#2f9e44",Standard:"#f08c00"};
+const STSC={Active:"#2b8a3e",Churned:"#c92a2a",Inactive:"#868e96",Prospect:"#b08800"};
+const CHC=["#1971c2","#7950f2","#0ca678","#f08c00","#e64980"];
+const CHANNELS=["Direct Sales","Online","Partner","Referral","Retail Store"];
+
+let fSeg="All",fSts="All",sortCol="spend",sortDir=-1,selId=null;
+let charts={};
+
+function filtered(){return DATA.filter(r=>(fSeg==="All"||r.seg===fSeg)&&(fSts==="All"||r.sts===fSts));}
+
+function iqrOutliers(arr){
+  const s=[...arr].sort((a,b)=>a-b);
+  const q1=s[Math.floor(s.length*.25)],q3=s[Math.floor(s.length*.75)],iq=q3-q1;
+  return{lo:q1-1.5*iq,hi:q3+1.5*iq};
+}
+function flagOutliers(d){
+  const si=iqrOutliers(d.map(r=>r.spend));
+  const oi=iqrOutliers(d.map(r=>r.orders));
+  const ai=iqrOutliers(d.map(r=>r.sat));
+  return d.map(r=>{
+    const f=[];
+    if(r.spend<si.lo||r.spend>si.hi)f.push("spend");
+    if(r.orders<oi.lo||r.orders>oi.hi)f.push("orders");
+    if(r.sat<ai.lo||r.sat>ai.hi)f.push("sat");
+    return{...r,isOut:f.length>0,flags:f};
+  });
+}
+
+function fmt(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(0)+"K":Math.round(n)+""}
+function fmtN(n){return n.toLocaleString("en-IN",{maximumFractionDigits:0});}
+
+function renderKPIs(d){
+  const active=d.filter(r=>r.sts==="Active").length;
+  const churned=d.filter(r=>r.sts==="Churned").length;
+  const rev=d.reduce((a,r)=>a+r.spend,0);
+  const avgSat=d.length?d.reduce((a,r)=>a+r.sat,0)/d.length:0;
+  const churn=d.length?((churned/d.length)*100):0;
+  const kpis=[
+    {lbl:"Total Customers",val:d.length,sub:`<span class="tag-nu">${active} active</span>`,ac:"#3b5bdb"},
+    {lbl:"Total Revenue",val:"₹"+fmt(rev),sub:`<span class="tag-up">avg ₹${fmt(rev/Math.max(d.length,1))}</span>`,ac:"#2b8a3e"},
+    {lbl:"Avg Satisfaction",val:avgSat.toFixed(2),sub:`<span class="${avgSat>=3?"tag-up":"tag-dn"}">${avgSat>=3?"Good":"At risk"}</span>`,ac:"#f08c00"},
+    {lbl:"Churn Rate",val:churn.toFixed(1)+"%",sub:`<span class="${churn>30?"tag-dn":"tag-nu"}">${churned} churned</span>`,ac:"#c92a2a"}
+  ];
+  document.getElementById("kpis").innerHTML=kpis.map((k,i)=>`<div class="kcard" style="--ac:${k.ac}" data-ki="${i}"><div class="klbl">${k.lbl}</div><div class="kval">${k.val}</div><div class="ksub">${k.sub}</div></div>`).join("");
+}
+
+function renderScatter(d){
+  const wd=flagOutliers(d);
+  if(charts.sc)charts.sc.destroy();
+  const segs=["Premium","Enterprise","Basic","Standard"];
+  const datasets=[];
+  segs.forEach(seg=>{
+    const c=SEGC[seg];
+    const norm=wd.filter(r=>r.seg===seg&&!r.isOut).map(r=>({x:r.orders,y:r.spend,r:5,_r:r}));
+    const out=wd.filter(r=>r.seg===seg&&r.isOut).map(r=>({x:r.orders,y:r.spend,r:8,_r:r}));
+    if(norm.length)datasets.push({label:seg,data:norm,backgroundColor:c+"99",borderColor:c,borderWidth:1.5,type:"bubble"});
+    if(out.length)datasets.push({label:seg+" outlier",data:out,backgroundColor:"#fa525266",borderColor:"#fa5252",borderWidth:2,type:"bubble",pointStyle:"triangle"});
+  });
+  charts.sc=new Chart(document.getElementById("cScatter"),{
+    type:"bubble",data:{datasets},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>{const r=ctx.dataset.data[ctx.dataIndex]._r;return[r.fn+" "+r.ln,"Spend: ₹"+fmtN(r.spend),"Orders: "+r.orders,"Sat: "+r.sat.toFixed(1)];}}},},
+      scales:{x:{title:{display:true,text:"Orders",color:"#868e96",font:{size:10}},grid:{color:"#eef2ff"},ticks:{color:"#868e96",font:{size:10}},min:-3,max:88},
+        y:{title:{display:true,text:"Spend (INR)",color:"#868e96",font:{size:10}},grid:{color:"#eef2ff"},ticks:{color:"#868e96",font:{size:10},callback:v=>"₹"+fmt(v)},min:-5000,max:160000}},
+      layout:{padding:10},animation:{duration:300}}
+  });
+  document.getElementById("sc-badge").textContent=d.length+" pts";
+  document.getElementById("sc-leg").innerHTML=segs.map(s=>`<span style="display:flex;align-items:center;gap:4px"><span class="legsq" style="background:${SEGC[s]}"></span>${s}</span>`).join("")+`<span style="display:flex;align-items:center;gap:4px;margin-left:8px;border-left:1px solid #dee2e6;padding-left:8px"><span style="color:#fa5252;font-size:11px">▲ outlier</span></span>`;
+}
+
+function renderBar(d){
+  const segs=["Premium","Enterprise","Basic","Standard"];
+  const vals=segs.map(s=>Math.round(d.filter(r=>r.seg===s).reduce((a,r)=>a+r.spend,0)));
+  if(charts.bar)charts.bar.destroy();
+  charts.bar=new Chart(document.getElementById("cBar"),{
+    type:"bar",
+    data:{labels:segs,datasets:[{data:vals,backgroundColor:segs.map(s=>SEGC[s]+"cc"),borderColor:segs.map(s=>SEGC[s]),borderWidth:1.5,borderRadius:6,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"₹"+fmtN(c.raw)}}},
+      scales:{x:{grid:{display:false},ticks:{color:"#495057",font:{size:12,weight:"600"}}},
+        y:{grid:{color:"#f1f3f5"},ticks:{color:"#868e96",font:{size:10},callback:v=>"₹"+fmt(v)},beginAtZero:true}},
+      animation:{duration:300}}
+  });
+  document.getElementById("bar-badge").textContent="₹"+fmt(vals.reduce((a,b)=>a+b,0))+" total";
+}
+
+function renderLine(){
+  if(charts.ln)charts.ln.destroy();
+  charts.ln=new Chart(document.getElementById("cLine"),{
+    type:"line",
+    data:{labels:MONTHLY.map(d=>d.m),datasets:[{data:MONTHLY.map(d=>d.c),borderColor:"#1971c2",backgroundColor:"#1971c220",borderWidth:2,pointRadius:2,pointHoverRadius:5,tension:0.35,fill:true}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{x:{grid:{display:false},ticks:{color:"#868e96",font:{size:9},maxTicksLimit:12,maxRotation:45}},
+        y:{grid:{color:"#f1f3f5"},ticks:{color:"#868e96",font:{size:10}},beginAtZero:true,max:6}},
+      animation:{duration:300}}
+  });
+  document.getElementById("line-badge").textContent=MONTHLY.reduce((a,b)=>a+b.c,0)+" acquired";
+}
+
+function renderOutliers(d){
+  const outs=flagOutliers(d).filter(r=>r.isOut).sort((a,b)=>b.spend-a.spend);
+  document.getElementById("o-badge").textContent=outs.length+" flagged";
+  const el=document.getElementById("olist");
+  if(!outs.length){el.innerHTML='<div style="padding:20px;text-align:center;color:#868e96;font-size:12px">No outliers in selection</div>';return;}
+  el.innerHTML=outs.map(r=>`<div class="oitem ${selId===r.id?"sel":""}" data-id="${r.id}"><div class="odot"></div><div style="flex:1"><div class="oname">${r.fn} ${r.ln} <span style="color:#adb5bd;font-size:10px">${r.id}</span></div><div class="ometa">₹${fmtN(r.spend)} · ${r.orders} orders · sat ${r.sat.toFixed(1)}</div></div><div class="oflag">${r.flags.join(", ")}</div></div>`).join("");
+  el.querySelectorAll(".oitem").forEach(el=>el.addEventListener("click",()=>highlight(el.dataset.id)));
+}
+
+function renderTable(d){
+  const col=sortCol;
+  const sorted=[...d].sort((a,b)=>{
+    const va=col==="name"?a.fn+a.ln:a[col]||0;
+    const vb=col==="name"?b.fn+b.ln:b[col]||0;
+    return(typeof va==="string"?va.localeCompare(vb):(va-vb))*sortDir;
+  });
+  document.getElementById("tbl-badge").textContent=sorted.length+" rows";
+  const spendColor=v=>v>100000?"#d3f9d8":v>50000?"#fff3bf":"#ffe3e3";
+  const satColor=v=>v>=4?"#d3f9d8":v>=2.5?"#fff3bf":"#ffe3e3";
+  document.getElementById("tbody").innerHTML=sorted.map(r=>`<tr class="${selId===r.id?"hlt":""}" data-id="${r.id}" style="cursor:pointer">
+    <td style="font-size:10px;color:#adb5bd">${r.id}</td>
+    <td style="color:#1e2a45;font-weight:500">${r.fn} ${r.ln}</td>
+    <td><span class="badge b-${r.seg.toLowerCase()}">${r.seg}</span></td>
+    <td><span class="badge b-${r.sts.toLowerCase()}">${r.sts}</span></td>
+    <td style="text-align:right;font-family:monospace;background:${spendColor(r.spend)};font-size:11px">₹${fmtN(r.spend)}</td>
+    <td style="text-align:right;font-family:monospace">${r.orders}</td>
+    <td style="text-align:center;font-family:monospace;background:${satColor(r.sat)}">${r.sat.toFixed(1)}</td>
+  </tr>`).join("");
+  document.querySelectorAll("#tbody tr").forEach(tr=>tr.addEventListener("click",()=>highlight(tr.dataset.id)));
+}
+
+function renderDonut(d){
+  const counts=CHANNELS.map(c=>d.filter(r=>r.ch===c).length);
+  if(charts.dn)charts.dn.destroy();
+  charts.dn=new Chart(document.getElementById("cDonut"),{
+    type:"doughnut",
+    data:{labels:CHANNELS,datasets:[{data:counts,backgroundColor:CHC.map(c=>c+"cc"),borderColor:CHC,borderWidth:1.5,hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:"60%",
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+": "+c.raw}}},
+      animation:{duration:300}}
+  });
+  const total=counts.reduce((a,b)=>a+b,0);
+  document.getElementById("donut-leg").innerHTML=CHANNELS.map((c,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:2px 0"><span style="display:flex;align-items:center;gap:6px"><span class="legsq" style="background:${CHC[i]}"></span>${c}</span><span style="font-family:monospace;font-size:11px">${counts[i]} <span style="color:#adb5bd">(${total?Math.round(counts[i]/total*100):0}%)</span></span></div>`).join("");
+}
+
+function highlight(id){selId=selId===id?null:id;renderAll();}
+
+function renderAll(){
+  const d=filtered();
+  renderKPIs(d);
+  renderScatter(d);
+  renderBar(d);
+  renderLine();
+  renderOutliers(d);
+  renderTable(d);
+  renderDonut(d);
+}
+
+document.querySelectorAll(".fbtn").forEach(b=>b.addEventListener("click",()=>{
+  const f=b.dataset.f,v=b.dataset.v;
+  if(f==="seg")fSeg=v; else fSts=v;
+  document.querySelectorAll(`.fbtn[data-f="${f}"]`).forEach(x=>x.classList.remove("act"));
+  b.classList.add("act");
+  renderAll();
+}));
+
+document.querySelectorAll("th[data-c]").forEach(th=>th.addEventListener("click",()=>{
+  const c=th.dataset.c;
+  if(sortCol===c)sortDir*=-1; else{sortCol=c;sortDir=-1;}
+  renderTable(filtered());
+}));
+
+renderAll();
+</script>
